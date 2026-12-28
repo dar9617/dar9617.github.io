@@ -1,10 +1,61 @@
-// Only what the site uses, bundled into vendor/three.js:
-// npx esbuild tools/three-entry.js --bundle --minify --format=esm --outfile=vendor/three.js --alias:three=three/webgpu
+// The parts of three.js this site uses, bundled into vendor/three.js so visitors download no more
+// than that. After changing this file, with three 0.188 and rolldown installed:
+//   npx rolldown tools/three-entry.js --format esm --minify --file vendor/three.js
 export {
-  WebGPURenderer, PMREMGenerator, Scene, PerspectiveCamera, Group, Mesh, InstancedMesh, Object3D, Color, Vector3,
-  Shape, Path, ExtrudeGeometry, PlaneGeometry, CylinderGeometry, BoxGeometry, TorusGeometry, SphereGeometry,
-  MeshPhysicalMaterial, MeshStandardMaterial, MeshBasicMaterial, CanvasTexture, SRGBColorSpace, NeutralToneMapping,
-  DirectionalLight, PCFShadowMap, FrontSide,
+  ACESFilmicToneMapping,
+  AdditiveBlending,
+  BackSide,
+  BoxGeometry,
+  BufferAttribute,
+  BufferGeometry,
+  CanvasTexture,
+  CapsuleGeometry,
+  CatmullRomCurve3,
+  CircleGeometry,
+  Color,
+  CylinderGeometry,
+  DataTexture,
+  DirectionalLight,
+  DoubleSide,
+  ExtrudeGeometry,
+  Float32BufferAttribute,
+  Group,
+  IcosahedronGeometry,
+  InstancedMesh,
+  LatheGeometry,
+  LinearFilter,
+  LinearMipmapLinearFilter,
+  Matrix4,
+  Mesh,
+  MeshBasicMaterial,
+  MeshBasicNodeMaterial,
+  MeshPhysicalMaterial,
+  MeshStandardMaterial,
+  MeshStandardNodeMaterial,
+  Object3D,
+  PCFShadowMap,
+  PMREMGenerator,
+  Path,
+  PerspectiveCamera,
+  PlaneGeometry,
+  PointLight,
+  QuadraticBezierCurve3,
+  Raycaster,
+  RedFormat,
+  RenderPipeline,
+  RepeatWrapping,
+  SRGBColorSpace,
+  Scene,
+  Shape,
+  SphereGeometry,
+  TorusGeometry,
+  TubeGeometry,
+  Vector2,
+  Vector3,
+  WebGPURenderer,
 } from 'three/webgpu';
-export { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+export * as tsl from './tsl-entry.js';
+export { bloom } from 'three/addons/tsl/display/BloomNode.js';
+export { ao } from 'three/addons/tsl/display/GTAONode.js';
 export { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
+export { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';

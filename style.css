@@ -1,157 +1,412 @@
 :root {
-  --periwinkle: #c9cff2;
-  --indigo: #17124a;
-  --ultramarine: #2b22c4;
-  --peach: #ffb59c;
-  --mint: #c4e4d6;
-  --cream: #fffdf8;
-  --zenith: #7db7ea;
-  --horizon: #d8ecf5;
-  --ink: #03060f;
-  --gutter: clamp(1.25rem, 4.5vw, 5rem);
-  color-scheme: light;
+  --glass: rgb(24 21 20 / 0.66);
+  --ink: #fff6e6;
+  --edge: rgb(255 240 214 / 0.16);
+  --lamp: #ffc777;
+  --gutter: clamp(1rem, 4vw, 4.5rem);
   scroll-behavior: smooth;
+  color-scheme: dark;
 }
 
-* { box-sizing: border-box; margin: 0; }
-[hidden] { display: none !important; }
-:root[lang="id"] body [lang="en"],
-:root[lang="en"] body [lang="id"] { display: none; }
+* {
+  box-sizing: border-box;
+  margin: 0;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+:root[lang='id'] body [lang='en'],
+:root[lang='en'] body [lang='id'] {
+  display: none;
+}
 
 body {
-  font: 450 clamp(1.0625rem, 1rem + .35vw, 1.3125rem)/1.5 Gantari, "Avenir Next", "Segoe UI", sans-serif;
-  color: var(--indigo);
-  background: var(--periwinkle);
+  font:
+    500 clamp(1.0625rem, 1rem + 0.3vw, 1.25rem) / 1.55 'M PLUS Rounded 1c',
+    ui-rounded,
+    'Hiragino Maru Gothic ProN',
+    sans-serif;
+  color: var(--ink);
+  background: linear-gradient(#22304f, #6d6a72 55%, #1d3a47 55%) fixed;
 }
 
-/* Depth order: section colour, the big wordmark, the 3D stage, then everything readable. */
+a {
+  color: inherit;
+}
+
+nav,
+#language,
+.dialog,
+.bubble,
+.clock {
+  border: 1px solid var(--edge);
+  background: var(--glass);
+  -webkit-backdrop-filter: blur(18px) saturate(1.3);
+  backdrop-filter: blur(18px) saturate(1.3);
+}
+
+/* The island fills the window, the page scrolls over it. */
 #stage {
   position: fixed;
   inset: 0;
-  z-index: 1;
   width: 100%;
   height: 100%;
-  pointer-events: none;
   opacity: 0;
-  transition: opacity .7s;
+  transition: opacity 0.8s;
 }
-.ready #stage { opacity: var(--stage, 1); }
-.arrived #stage { transition: none; }
-.text, .clock { position: relative; z-index: 2; }
+
+.ready #stage {
+  opacity: 1;
+}
+
+.still body {
+  background: url('img/share.jpg') center / cover fixed;
+}
+
+/* Header */
 
 header {
   position: fixed;
   inset: 0 0 auto;
-  z-index: 3;
+  z-index: 2;
   display: flex;
   align-items: center;
-  gap: clamp(1rem, 2.5vw, 2.25rem);
-  padding: .75rem var(--gutter);
-  color: var(--tone, var(--indigo));
-  font-size: 1.0625rem;
-  font-weight: 550;
+  gap: 0.5rem;
+  padding: 0.875rem var(--gutter);
+  font-size: 1rem;
+  font-weight: 800;
   pointer-events: none;
 }
-header > *, nav a { pointer-events: auto; }
-.brand { margin-right: auto; font-size: 1.75rem; font-weight: 800; letter-spacing: -.05em; }
-nav { display: flex; gap: inherit; }
-nav, #language { transition: opacity .25s; }
-.aside:not(:hover, :focus-within) :is(nav, #language) { opacity: 0; }
-header a { padding: .5rem 0; color: inherit; text-decoration: none; }
-header a:hover { text-decoration: underline 2px; text-underline-offset: .3em; }
 
-section { position: relative; min-height: 100svh; display: grid; align-items: center; padding: 6rem var(--gutter); }
-.text { max-width: 27rem; }
-h2 { font-size: clamp(2.5rem, 1.5rem + 3.4vw, 4.75rem); font-weight: 750; line-height: .98; letter-spacing: -.045em; text-wrap: balance; }
-p { margin-top: 1.25rem; text-wrap: pretty; }
-section a { color: inherit; font-weight: 650; text-underline-offset: .2em; text-decoration-thickness: 2px; }
-section a:hover { text-decoration-thickness: 4px; }
-
-.hero { align-items: end; overflow: clip; }
-h1 {
-  position: absolute;
-  inset: 41% 0 auto;
-  translate: 0 -56%;
-  text-align: center;
-  font-size: min(54vw, 86svh);
-  font-weight: 800;
-  line-height: .8;
-  letter-spacing: -.075em;
-  color: var(--ultramarine);
-  user-select: none;
+header > * {
+  pointer-events: auto;
 }
-.hero .text { max-width: 25rem; }
-.lead { font-size: 1.35em; font-weight: 600; line-height: 1.25; letter-spacing: -.015em; }
-.lead + p, .lead + .lead + p, .lead + .lead + p + p { margin-top: .75rem; }
 
-.electronics { background: var(--indigo); color: #e9e6ff; }
-.software { background: var(--peach); justify-items: end; }
-.work { background: var(--mint); }
+.brand {
+  margin-right: auto;
+  font-size: 2.125rem;
+  font-weight: 900;
+  line-height: 2.75rem;
+  letter-spacing: -0.04em;
+  text-decoration: none;
+  text-shadow: 0 1px 14px rgb(0 0 0 / 0.45);
+}
 
-.knobs { display: grid; grid-template-columns: auto 1fr; align-items: center; gap: .25rem 1.25rem; margin-top: 2rem; font-weight: 600; }
+nav,
+#language {
+  border-radius: 1.5rem;
+}
 
-dl { margin-top: 2.25rem; }
-dt { font-size: 1.2em; font-weight: 650; line-height: 1.3; }
-dd { margin: 0 0 1.5rem; }
+nav {
+  display: flex;
+  padding: 0 0.4rem;
+}
 
-/* One extra screen of scrolling is the flight into the display. */
-.home { display: block; height: 240svh; padding: 0; background: var(--mint); }
-#rumah { position: absolute; bottom: 0; height: 100svh; }
-.view { position: sticky; top: 0; height: 100svh; overflow: clip; color: var(--ink); }
-#house { position: absolute; inset: 0; width: 100%; height: 100%; }
-#house, .view .text, .clock { opacity: 0; }
-.arrived #house { opacity: 1; }
-.view .text { padding: clamp(5rem, 14svh, 9rem) var(--gutter) 0; max-width: calc(32rem + var(--gutter)); }
-.view .text, .clock { transition: opacity .5s, color .4s; pointer-events: none; }
-.arrived .view .text, .arrived .clock { opacity: 1; pointer-events: auto; }
-.still .view { background: var(--zenith) var(--still) 78% 100% / cover; }
-.still #house { display: none; }
+nav a {
+  padding: 0 0.8rem;
+  border-radius: 1.1rem;
+  line-height: 2.75rem;
+  text-decoration: none;
+}
+
+nav a:hover {
+  color: var(--lamp);
+}
+
+/* Chapters */
+
+section {
+  position: relative;
+  display: grid;
+  min-height: 170svh;
+  padding: 50svh var(--gutter) 20svh;
+  pointer-events: none;
+}
+
+section > * {
+  pointer-events: auto;
+}
+
+.dialog {
+  position: sticky;
+  top: 50svh;
+  align-self: start;
+  width: min(100%, 28rem);
+  padding: 1.6rem 1.8rem 1.7rem;
+  translate: 0 -50%;
+  border-radius: 1.5rem;
+  box-shadow: 0 18px 50px rgb(0 0 0 / 0.28);
+}
+
+.right .dialog {
+  justify-self: end;
+}
+
+#dar .dialog {
+  position: absolute;
+  top: auto;
+  bottom: calc(30svh + 2.5rem);
+  left: var(--gutter);
+  translate: none;
+}
+
+#dar {
+  min-height: 130svh;
+  padding-bottom: 2.5rem;
+}
+
+h1,
+h2 {
+  font-size: clamp(1.75rem, 1.3rem + 1.7vw, 2.625rem);
+  font-weight: 900;
+  line-height: 1.12;
+  letter-spacing: -0.025em;
+  text-wrap: balance;
+}
+
+p {
+  margin-top: 0.7rem;
+  text-wrap: pretty;
+}
+
+.dialog a,
+.bubble a {
+  color: var(--lamp);
+  font-weight: 800;
+  text-underline-offset: 0.2em;
+}
+
+dl {
+  margin-top: 1rem;
+}
+
+dt {
+  font-weight: 800;
+}
+
+dd {
+  margin: 0;
+}
+
+dd + dt {
+  margin-top: 0.8rem;
+}
+
+.knobs {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  align-items: center;
+  column-gap: 1rem;
+  margin-top: 1rem;
+  font-weight: 800;
+}
+
+/* Explore */
+
+#rumah {
+  min-height: 100svh;
+  height: 100svh;
+  padding-block: 5.5rem 0;
+  overflow: clip;
+}
+
+#play {
+  position: absolute;
+  inset: 0;
+  cursor: pointer;
+  touch-action: pan-y;
+}
+
+#play:focus-visible {
+  outline: 5px solid var(--lamp);
+  outline-offset: -8px;
+  border-radius: 1.5rem;
+}
+
+.compact {
+  position: relative;
+  top: 0;
+  width: min(100%, 22rem);
+  padding: 1.1rem 1.4rem 1.2rem;
+  translate: none;
+}
+
+.compact h2 {
+  font-size: 1.5rem;
+}
+
+.compact p {
+  margin-top: 0.4rem;
+  font-size: 1rem;
+}
+
+.bubble {
+  position: absolute;
+  width: max-content;
+  max-width: min(17rem, 80vw);
+  padding: 0.7rem 1.1rem;
+  translate: -50% calc(-100% - 14px);
+  border-radius: 1.4rem;
+  font-size: 1rem;
+  font-weight: 800;
+  line-height: 1.35;
+  animation: pop 0.28s cubic-bezier(0.3, 1.6, 0.6, 1);
+}
+
+.bubble p {
+  margin: 0;
+}
+
+@keyframes pop {
+  from {
+    scale: 0.4;
+    opacity: 0;
+  }
+}
 
 .clock {
   position: absolute;
-  inset: auto 0 0;
+  inset: auto 0 1.25rem;
   display: grid;
   grid-template-columns: auto 1fr auto;
   align-items: center;
-  column-gap: 1.25rem;
-  min-height: 6.5rem;
-  padding: .5rem var(--gutter) max(1rem, env(safe-area-inset-bottom));
-  color: var(--cream);
+  column-gap: 0.9rem;
+  width: min(100% - 2 * var(--gutter), 34rem);
+  min-height: 5.5rem;
+  margin-inline: auto;
+  padding: 0.5rem 1.4rem 0.4rem;
+  border-radius: 1.75rem;
   font-size: 1rem;
   white-space: nowrap;
 }
-#clock { font-size: 1.375rem; font-weight: 650; font-variant-numeric: tabular-nums; }
 
-button { min-height: 2.75rem; padding: 0; border: 0; background: none; color: inherit; font: inherit; cursor: pointer; }
-button:hover, .clock button { text-decoration: underline 2px; text-underline-offset: .3em; }
-:focus-visible { outline: 3px solid currentColor; outline-offset: 4px; border-radius: 3px; }
+#clock {
+  font-size: 1.25rem;
+  font-weight: 900;
+  font-variant-numeric: tabular-nums;
+}
 
-input[type="range"] {
+/* Controls */
+
+button {
+  min-height: 2.75rem;
+  padding: 0 1.2rem;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+button:hover {
+  color: var(--lamp);
+}
+
+.clock button {
+  padding: 0;
+  color: var(--lamp);
+}
+
+:focus-visible {
+  outline: 4px solid var(--lamp);
+  outline-offset: 3px;
+}
+
+input[type='range'] {
   appearance: none;
   width: 100%;
-  height: 2.75rem;
-  color: inherit;
-  background: linear-gradient(currentColor, currentColor) center / 100% 3px no-repeat;
+  height: 2.5rem;
+  border-radius: 1rem;
+  background: linear-gradient(var(--lamp), var(--lamp)) center / 100% 0.6rem no-repeat;
   cursor: grab;
 }
-input[type="range"]:active { cursor: grabbing; }
-input[type="range"]::-webkit-slider-thumb { appearance: none; width: 1.625rem; height: 1.625rem; border: 0; border-radius: 50%; background: currentColor; }
-input[type="range"]::-moz-range-thumb { width: 1.625rem; height: 1.625rem; border: 0; border-radius: 50%; background: currentColor; }
-/* This track is a day: night, dawn, daylight, dusk, night. */
-#time { grid-column: 1 / -1; height: 2rem; background-image: linear-gradient(90deg, #35437c 18%, #ff9a6b 24%, #a9d6f5 32%, #a9d6f5 66%, #ff8a50 74%, #35437c 81%); }
 
-/* Portrait: the instrument takes the upper half, words the lower. */
-@media (max-aspect-ratio: 1/1) {
-  nav { display: none; }
-  section { align-items: end; padding-bottom: max(2.5rem, env(safe-area-inset-bottom)); }
-  .software { justify-items: start; }
-  h1 { inset: 28% 0 auto; font-size: 68vw; }
-  p { margin-top: 1rem; }
-  .knobs { margin-top: 1rem; }
-  dl { margin-top: 1.5rem; }
+input[type='range']:active {
+  cursor: grabbing;
 }
+
+/* The two engines ignore a rule that names the other's thumb, so these stay separate. */
+input[type='range']::-webkit-slider-thumb {
+  appearance: none;
+  width: 1.75rem;
+  height: 1.75rem;
+  border: 5px solid #fff;
+  border-radius: 50%;
+  background: #e8893a;
+  box-shadow: 0 2px 6px rgb(30 20 60 / 0.35);
+}
+
+input[type='range']::-moz-range-thumb {
+  width: 1.125rem;
+  height: 1.125rem;
+  border: 5px solid #fff;
+  border-radius: 50%;
+  background: #e8893a;
+  box-shadow: 0 2px 6px rgb(30 20 60 / 0.35);
+}
+
+/* This track is a day: night, dawn, daylight, dusk, night. */
+#time {
+  grid-column: 1 / -1;
+  background-image: linear-gradient(
+    90deg,
+    #35437c 18%,
+    #ff9a6b 24%,
+    #8fd0f7 32%,
+    #8fd0f7 66%,
+    #ff8a50 74%,
+    #35437c 81%
+  );
+}
+
+@media (max-aspect-ratio: 1/1) {
+  nav {
+    display: none;
+  }
+
+  #language {
+    margin-left: auto;
+  }
+
+  .dialog {
+    top: calc(100svh - 1.5rem);
+    padding: 1.25rem 1.4rem 1.35rem;
+    translate: 0 -100%;
+  }
+
+  #dar .dialog {
+    right: var(--gutter);
+    bottom: calc(30svh + 1.5rem);
+    width: auto;
+  }
+
+  section {
+    padding-top: 100svh;
+  }
+
+  /* The slider keeps its name, but there is no room to show it beside the button. */
+  .clock:has(button:not([hidden])) label {
+    position: absolute;
+    clip-path: inset(50%);
+  }
+
+  .compact {
+    top: 0;
+    padding: 0.9rem 1.2rem 1rem;
+    translate: none;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
-  :root { scroll-behavior: auto; }
-  * { transition: none !important; }
-  ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation: none !important; }
+  :root {
+    scroll-behavior: auto;
+  }
+
+  * {
+    animation: none !important;
+    transition: none !important;
+  }
 }

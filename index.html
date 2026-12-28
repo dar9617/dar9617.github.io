@@ -1,124 +1,176 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="id">
-<head>
-<meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self'; base-uri 'none'; form-action 'none'">
-<meta name="referrer" content="no-referrer">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>dar, rumah digital Dian</title>
-<meta name="description" content="Dian, software engineer yang berangkat dari elektronika.">
-<link rel="canonical" href="https://dar9617.github.io/">
-<meta property="og:type" content="website">
-<meta property="og:title" content="dar">
-<meta property="og:description" content="Dian, software engineer yang berangkat dari elektronika.">
-<meta property="og:url" content="https://dar9617.github.io/">
-<meta property="og:image" content="https://dar9617.github.io/img/share.jpg">
-<meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#c9cff2">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%232b22c4'/%3E%3Ccircle cx='14' cy='19' r='6' fill='none' stroke='%23f4f2ff' stroke-width='4'/%3E%3Cpath d='M20 5v20' stroke='%23f4f2ff' stroke-width='4'/%3E%3Ccircle cx='26' cy='24' r='2.4' fill='%23ff5437'/%3E%3C/svg%3E">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gantari:wght@400..800&display=swap">
-<link rel="stylesheet" href="style.css">
-<link rel="modulepreload" href="vendor/three.js">
-<script type="module" src="app.js"></script>
-</head>
-<body>
-<header>
-  <a class="brand" href="#dar">dar</a>
-  <nav>
-    <a href="#elektronika"><span lang="id">Elektronika</span><span lang="en">Electronics</span></a>
-    <a href="#software">Software</a>
-    <a href="#kerja"><span lang="id">Kerja</span><span lang="en">Work</span></a>
-    <a href="#rumah"><span lang="id">Rumah</span><span lang="en">Home</span></a>
-  </nav>
-  <button id="language" type="button"><span lang="en">Indonesia</span><span lang="id">English</span></button>
-</header>
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self'; base-uri 'none'; form-action 'none'"
+    />
+    <meta name="referrer" content="no-referrer" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>dar, pulau kecil milik Dian</title>
+    <meta name="description" content="Dian, software engineer yang berangkat dari elektronika." />
+    <link rel="canonical" href="https://dar9617.github.io/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="dar" />
+    <meta property="og:description" content="Dian, software engineer yang berangkat dari elektronika." />
+    <meta property="og:url" content="https://dar9617.github.io/" />
+    <meta property="og:image" content="https://dar9617.github.io/img/share.jpg" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="theme-color" content="#63b4f0" />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%232f6bff'/%3E%3Ccircle cx='14' cy='19' r='6' fill='none' stroke='%23f4f2ff' stroke-width='4'/%3E%3Cpath d='M20 5v20' stroke='%23f4f2ff' stroke-width='4'/%3E%3Ccircle cx='26' cy='24' r='2.4' fill='%23ffc531'/%3E%3C/svg%3E"
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;800;900&display=swap"
+    />
+    <link rel="stylesheet" href="style.css" />
+    <link rel="modulepreload" href="vendor/three.js" />
+    <script type="module" src="src/main.js"></script>
+  </head>
+  <body>
+    <canvas id="stage" aria-hidden="true"></canvas>
 
-<canvas id="stage" aria-hidden="true"></canvas>
+    <header>
+      <a class="brand" href="#dar" aria-label="dar">dar</a>
+      <nav>
+        <a href="#elektronika"><span lang="id">Elektronika</span><span lang="en">Electronics</span></a>
+        <a href="#software">Software</a>
+        <a href="#kerja"><span lang="id">Kerja</span><span lang="en">Work</span></a>
+        <a href="#rumah"><span lang="id">Jelajah</span><span lang="en">Explore</span></a>
+      </nav>
+      <button id="language" type="button">
+        <span lang="en">Indonesia</span><span lang="id">English</span>
+      </button>
+    </header>
 
-<main>
-  <section id="dar" class="hero">
-    <h1>dar</h1>
-    <div class="text">
-      <p class="lead" lang="id">Aku Dian, software engineer yang berangkat dari elektronika.</p>
-      <p class="lead" lang="en">I’m Dian, a software engineer who started out in electronics.</p>
-      <p lang="id">Dar itu inisialku. Dalam bahasa Arab, artinya rumah.</p>
-      <p lang="en">Dar is my initials. In Arabic, it means home.</p>
-    </div>
-  </section>
-
-  <section id="elektronika" class="electronics">
-    <div class="text" lang="id">
-      <h2>Mulanya dari dalam mesin</h2>
-      <p>Kuliahku elektronika dan instrumentasi: ilmu tentang sensor, sinyal, dan rangkaian yang mengubah dunia nyata menjadi angka.</p>
-    </div>
-    <div class="text" lang="en">
-      <h2>It began inside the machine</h2>
-      <p>I studied electronics and instrumentation: the sensors, signals and circuits that turn the physical world into numbers.</p>
-    </div>
-  </section>
-
-  <section id="software" class="software">
-    <div class="text">
-      <div lang="id">
-        <h2>Tapi software yang bikin betah</h2>
-        <p>Dari dulu, yang paling kusuka adalah membuat software: bagian yang menentukan apa yang dilakukan semua komponen itu.</p>
-        <p>Sekarang aku tidak lagi menulis kode sendirian. Aku ditemani AI.</p>
-      </div>
-      <div lang="en">
-        <h2>But software is what kept me</h2>
-        <p>Making software has always been the part I love most: it decides what all those components actually do.</p>
-        <p>These days I no longer write code alone. I work alongside AI.</p>
-      </div>
-      <div class="knobs">
-        <label for="frequency"><span lang="id">Frekuensi</span><span lang="en">Frequency</span></label>
-        <input id="frequency" type="range" min="0" max="100" value="34">
-        <label for="amplitude"><span lang="id">Amplitudo</span><span lang="en">Amplitude</span></label>
-        <input id="amplitude" type="range" min="0" max="100" value="62">
-      </div>
-    </div>
-  </section>
-
-  <section id="kerja" class="work">
-    <div class="text" lang="id">
-      <h2>Software developer sejak 2018</h2>
-      <dl>
-        <dt>Konsultan teknologi internasional</dt><dd>Hampir enam tahun</dd>
-        <dt>Lembaga publik independen</dt><dd>Sekarang</dd>
-      </dl>
-    </div>
-    <div class="text" lang="en">
-      <h2>Software developer since 2018</h2>
-      <dl>
-        <dt>International technology consultancy</dt><dd>Almost six years</dd>
-        <dt>Independent public institution</dt><dd>Now</dd>
-      </dl>
-    </div>
-  </section>
-
-  <section class="home">
-    <span id="rumah"></span>
-    <div class="view">
-      <canvas id="house" aria-hidden="true"></canvas>
-      <div class="text">
-        <div lang="id">
-          <h2><span id="greet-id">Halo</span>, silakan masuk</h2>
-          <p>Langit di sini mengikuti jam di tempatku. Kalau mau lihat kodeku, mampir ke <a href="https://github.com/dar9617">GitHub</a>.</p>
+    <main>
+      <section id="dar">
+        <div class="dialog" lang="id">
+          <h1>Halo, aku Dian</h1>
+          <p>Software engineer yang berangkat dari elektronika. Ini pulauku, yuk keliling.</p>
         </div>
-        <div lang="en">
-          <h2><span id="greet-en">Hello</span>, come on in</h2>
-          <p>The sky here follows the time where I live. To see my code, drop by <a href="https://github.com/dar9617">GitHub</a>.</p>
+        <div class="dialog" lang="en">
+          <h1>Hi, I’m Dian</h1>
+          <p>
+            A software engineer who started out in electronics. This is my island, let me show you around.
+          </p>
         </div>
-      </div>
-      <div class="clock">
-        <output id="clock" for="time"></output>
-        <label for="time"><span lang="id">Putar waktunya</span><span lang="en">Turn the clock</span></label>
-        <button id="now" type="button" hidden><span lang="id">Ke sekarang</span><span lang="en">Back to now</span></button>
-        <input id="time" type="range" min="0" max="1439" value="720">
-      </div>
-    </div>
-  </section>
-</main>
-</body>
+      </section>
+
+      <section id="elektronika">
+        <div class="dialog" lang="id">
+          <h2>Mulanya dari dalam mesin</h2>
+          <p>
+            Kuliahku elektronika dan instrumentasi: ilmu tentang sensor, sinyal, dan rangkaian yang mengubah
+            dunia nyata menjadi angka.
+          </p>
+        </div>
+        <div class="dialog" lang="en">
+          <h2>It began inside the machine</h2>
+          <p>
+            I studied electronics and instrumentation: the sensors, signals and circuits that turn the
+            physical world into numbers.
+          </p>
+        </div>
+      </section>
+
+      <section id="software" class="right">
+        <div class="dialog">
+          <div lang="id">
+            <h2>Tapi software yang bikin betah</h2>
+            <p>
+              Dari dulu, yang paling kusuka adalah membuat software. Sekarang aku tidak lagi menulis kode
+              sendirian, aku ditemani AI.
+            </p>
+          </div>
+          <div lang="en">
+            <h2>But software is what kept me</h2>
+            <p>
+              Making software has always been the part I love most. These days I no longer write code alone, I
+              work alongside AI.
+            </p>
+          </div>
+          <div class="knobs">
+            <label for="frequency"><span lang="id">Frekuensi</span><span lang="en">Frequency</span></label>
+            <input id="frequency" type="range" min="0" max="100" value="34" />
+            <label for="amplitude"><span lang="id">Amplitudo</span><span lang="en">Amplitude</span></label>
+            <input id="amplitude" type="range" min="0" max="100" value="62" />
+          </div>
+        </div>
+      </section>
+
+      <section id="kerja">
+        <div class="dialog" lang="id">
+          <h2>Software developer sejak 2018</h2>
+          <dl>
+            <dt>Konsultan teknologi internasional</dt>
+            <dd>Hampir enam tahun</dd>
+            <dt>Lembaga publik independen</dt>
+            <dd>Sekarang</dd>
+          </dl>
+        </div>
+        <div class="dialog" lang="en">
+          <h2>Software developer since 2018</h2>
+          <dl>
+            <dt>International technology consultancy</dt>
+            <dd>Almost six years</dd>
+            <dt>Independent public institution</dt>
+            <dd>Now</dd>
+          </dl>
+        </div>
+      </section>
+
+      <section id="rumah">
+        <div id="play" tabindex="0" role="application" aria-describedby="help"></div>
+        <div class="dialog compact">
+          <div lang="id">
+            <h2><span id="greeting-id">Halo</span>, selamat datang</h2>
+            <p>Kodeku ada di <a href="https://github.com/dar9617">GitHub</a>.</p>
+          </div>
+          <div lang="en">
+            <h2><span id="greeting-en">Hello</span>, welcome</h2>
+            <p>My code is on <a href="https://github.com/dar9617">GitHub</a>.</p>
+          </div>
+          <p id="help" class="help">
+            <span lang="id"
+              >Klik atau ketuk tanah untuk berjalan, geser untuk melihat sekeliling. Tombol WASD juga
+              bisa.</span
+            >
+            <span lang="en">Click or tap the ground to walk, drag to look around. WASD works too.</span>
+          </p>
+        </div>
+
+        <div class="bubble" data-place="device" hidden>
+          <p lang="id">Alat ukur ini mengingatkanku pada masa kuliah elektronika.</p>
+          <p lang="en">This instrument takes me back to studying electronics.</p>
+        </div>
+        <div class="bubble" data-place="office" hidden>
+          <p lang="id">Konsultan teknologi internasional. Hampir enam tahun aku di sini.</p>
+          <p lang="en">An international technology consultancy. I spent almost six years here.</p>
+        </div>
+        <div class="bubble" data-place="hall" hidden>
+          <p lang="id">Lembaga publik independen, tempatku bekerja sekarang.</p>
+          <p lang="en">An independent public institution, where I work now.</p>
+        </div>
+        <div class="bubble" data-place="mailbox" hidden>
+          <p lang="id">Mau lihat kodeku? <a href="https://github.com/dar9617">Buka GitHub</a></p>
+          <p lang="en">Want to see my code? <a href="https://github.com/dar9617">Open GitHub</a></p>
+        </div>
+
+        <div class="clock">
+          <output id="clock" for="time"></output>
+          <label for="time"><span lang="id">Putar waktunya</span><span lang="en">Turn the clock</span></label>
+          <button id="now" type="button" hidden>
+            <span lang="id">Ke sekarang</span><span lang="en">Back to now</span>
+          </button>
+          <input id="time" type="range" min="0" max="1439" value="720" />
+        </div>
+      </section>
+    </main>
+  </body>
 </html>
