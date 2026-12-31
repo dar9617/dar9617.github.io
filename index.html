@@ -8,169 +8,462 @@
     />
     <meta name="referrer" content="no-referrer" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-    <title>dar, pulau kecil milik Dian</title>
-    <meta name="description" content="Dian, software engineer yang berangkat dari elektronika." />
+    <title>Dian, software engineer</title>
+    <meta
+      name="description"
+      content="Dian, software engineer dengan fokus backend, integrasi sistem, dan AI generatif. Ikut memimpin sisi teknis platform chatbot untuk jutaan pengguna."
+    />
     <link rel="canonical" href="https://dar9617.github.io/" />
     <meta property="og:type" content="website" />
-    <meta property="og:title" content="dar" />
-    <meta property="og:description" content="Dian, software engineer yang berangkat dari elektronika." />
+    <meta property="og:title" content="Dian, software engineer" />
+    <meta
+      property="og:description"
+      content="Dian, software engineer dengan fokus backend, integrasi sistem, dan AI generatif. Ikut memimpin sisi teknis platform chatbot untuk jutaan pengguna."
+    />
     <meta property="og:url" content="https://dar9617.github.io/" />
     <meta property="og:image" content="https://dar9617.github.io/img/share.jpg" />
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="theme-color" content="#63b4f0" />
+    <meta name="theme-color" content="#120c3a" />
     <link
       rel="icon"
-      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%232f6bff'/%3E%3Ccircle cx='14' cy='19' r='6' fill='none' stroke='%23f4f2ff' stroke-width='4'/%3E%3Cpath d='M20 5v20' stroke='%23f4f2ff' stroke-width='4'/%3E%3Ccircle cx='26' cy='24' r='2.4' fill='%23ffc531'/%3E%3C/svg%3E"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23120c3a'/%3E%3Ccircle cx='14' cy='19' r='6' fill='none' stroke='%23f4f2ff' stroke-width='4'/%3E%3Cpath d='M20 5v20' stroke='%23f4f2ff' stroke-width='4'/%3E%3Ccircle cx='26' cy='24' r='2.4' fill='%23ffc531'/%3E%3C/svg%3E"
     />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
       rel="stylesheet"
-      href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;800;900&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&display=swap"
     />
     <link rel="stylesheet" href="style.css" />
-    <link rel="modulepreload" href="vendor/three.js" />
     <script type="module" src="src/main.js"></script>
   </head>
   <body>
-    <canvas id="stage" aria-hidden="true"></canvas>
-
+    <a class="skip" href="#tentang"
+      ><span lang="id">Lewati ke isi utama</span><span lang="en">Skip to main content</span></a
+    >
+    <canvas id="scene" aria-hidden="true"></canvas>
     <header>
-      <a class="brand" href="#dar" aria-label="dar">dar</a>
+      <a class="brand" href="#dar">dar</a>
       <nav>
-        <a href="#elektronika"><span lang="id">Elektronika</span><span lang="en">Electronics</span></a>
-        <a href="#software">Software</a>
-        <a href="#kerja"><span lang="id">Kerja</span><span lang="en">Work</span></a>
-        <a href="#rumah"><span lang="id">Jelajah</span><span lang="en">Explore</span></a>
+        <a href="#tentang"><span lang="id">Tentang</span><span lang="en">About</span></a
+        ><a href="#pengalaman"><span lang="id">Pengalaman</span><span lang="en">Experience</span></a
+        ><a href="#proyek"><span lang="id">Proyek</span><span lang="en">Projects</span></a
+        ><a href="#keahlian"><span lang="id">Keahlian</span><span lang="en">Skills</span></a>
       </nav>
       <button id="language" type="button">
-        <span lang="en">Indonesia</span><span lang="id">English</span>
+        <span lang="id">EN<span class="spoken">, switch to English</span></span
+        ><span lang="en">ID<span class="spoken">, ganti ke bahasa Indonesia</span></span>
       </button>
     </header>
 
     <main>
-      <section id="dar">
-        <div class="dialog" lang="id">
-          <h1>Halo, aku Dian</h1>
-          <p>Software engineer yang berangkat dari elektronika. Ini pulauku, yuk keliling.</p>
-        </div>
-        <div class="dialog" lang="en">
-          <h1>Hi, I’m Dian</h1>
-          <p>
-            A software engineer who started out in electronics. This is my island, let me show you around.
+      <section id="dar" data-figure="letters">
+        <h1>
+          <span lang="id">Software engineer di balik chatbot untuk jutaan pengguna</span
+          ><span lang="en">Software engineer behind a chatbot serving millions</span>
+        </h1>
+        <div>
+          <p lang="id">
+            Saya Dian, fullstack engineer dengan fokus pada backend, integrasi sistem, dan AI generatif. Sejak
+            2018 saya membangun aplikasi untuk industri telekomunikasi, logistik, dan lembaga publik.
+          </p>
+          <p lang="en">
+            I’m Dian, a fullstack engineer focused on backend, system integration and generative AI. Since
+            2018 I have built applications for telecommunications, logistics and the public sector.
+          </p>
+          <p class="actions">
+            <a class="button" href="#proyek"
+              ><span lang="id">Lihat proyek</span><span lang="en">View projects</span></a
+            ><a href="https://www.linkedin.com/in/dianariefr/">LinkedIn</a>
           </p>
         </div>
       </section>
 
-      <section id="elektronika">
-        <div class="dialog" lang="id">
-          <h2>Mulanya dari dalam mesin</h2>
-          <p>
-            Kuliahku elektronika dan instrumentasi: ilmu tentang sensor, sinyal, dan rangkaian yang mengubah
-            dunia nyata menjadi angka.
-          </p>
-        </div>
-        <div class="dialog" lang="en">
-          <h2>It began inside the machine</h2>
-          <p>
-            I studied electronics and instrumentation: the sensors, signals and circuits that turn the
-            physical world into numbers.
-          </p>
-        </div>
+      <section id="tentang" data-figure="signal">
+        <h2><span lang="id">Berawal dari elektronika</span><span lang="en">Starting in electronics</span></h2>
+        <p lang="id">
+          Saya lulusan Elektronika dan Instrumentasi dari sebuah universitas negeri. Di kampus saya menjadi
+          asisten laboratorium untuk struktur data dan elektronika digital, serta menulis perangkat lunak
+          pemantau balon atmosfer untuk tim dirgantara.
+        </p>
+        <p lang="en">
+          I graduated in Electronics and Instrumentation from a public university. There I assisted the
+          laboratory courses in data structures and digital electronics, and wrote ground station software
+          that tracked an atmospheric balloon for the aerospace team.
+        </p>
+        <p lang="id">
+          Setelah itu perangkat lunak menjadi profesi saya: dari aplikasi Android, layanan backend, hingga
+          ikut memimpin sisi teknis platform chatbot. Kini saya bekerja dengan bantuan AI, sementara
+          rancangan, peninjauan, dan keputusan akhir tetap menjadi tanggung jawab saya.
+        </p>
+        <p lang="en">
+          Software then became my profession: from Android apps and backend services to co-leading the
+          engineering of a chatbot platform. Today I work with the help of AI, while design, review and final
+          decisions remain my responsibility.
+        </p>
       </section>
 
-      <section id="software" class="right">
-        <div class="dialog">
-          <div lang="id">
-            <h2>Tapi software yang bikin betah</h2>
-            <p>
-              Dari dulu, yang paling kusuka adalah membuat software. Sekarang aku tidak lagi menulis kode
-              sendirian, aku ditemani AI.
+      <section id="pengalaman" data-figure="steps">
+        <h2><span lang="id">Pengalaman</span><span lang="en">Experience</span></h2>
+        <ol>
+          <li>
+            <p class="when">
+              <span lang="id">Nov 2025 – sekarang</span><span lang="en">Nov 2025 – present</span>
             </p>
-          </div>
-          <div lang="en">
-            <h2>But software is what kept me</h2>
-            <p>
-              Making software has always been the part I love most. These days I no longer write code alone, I
-              work alongside AI.
+            <h3>
+              <span lang="id">Pengembangan aplikasi</span><span lang="en">Application development</span>
+            </h3>
+            <p class="where">
+              <span lang="id">Lembaga publik independen</span
+              ><span lang="en">Independent public institution</span>
             </p>
-          </div>
-          <div class="knobs">
-            <label for="frequency"><span lang="id">Frekuensi</span><span lang="en">Frequency</span></label>
-            <input id="frequency" type="range" min="0" max="100" value="34" />
-            <label for="amplitude"><span lang="id">Amplitudo</span><span lang="en">Amplitude</span></label>
-            <input id="amplitude" type="range" min="0" max="100" value="62" />
-          </div>
-        </div>
+            <p lang="id">Mengembangkan aplikasi untuk fungsi pendukung lembaga.</p>
+            <p lang="en">Developing applications for the institution’s support functions.</p>
+          </li>
+          <li>
+            <p class="when">
+              <span lang="id">Jan 2020 – Nov 2025</span><span lang="en">Jan 2020 – Nov 2025</span>
+            </p>
+            <h3>Business Architecture Senior Analyst</h3>
+            <p class="where">
+              <span lang="id">Konsultan teknologi internasional</span
+              ><span lang="en">International technology consultancy</span>
+            </p>
+            <p lang="id">
+              Empat jenjang peran dalam hampir enam tahun, dimulai sebagai Application Development Analyst.
+            </p>
+            <p lang="en">Four roles in almost six years, starting as an Application Development Analyst.</p>
+            <ul class="points">
+              <li>
+                <span lang="id"
+                  >Ikut memimpin sisi teknis platform chatbot, termasuk migrasi ke cloud dan koordinasi
+                  antarvendor.</span
+                ><span lang="en"
+                  >Co-led the engineering of a chatbot platform, including its cloud migration and work across
+                  vendors.</span
+                >
+              </li>
+              <li>
+                <span lang="id"
+                  >Memimpin peralihan pelaporan dari Spotfire ke Tableau dan menghasilkan lebih dari sepuluh
+                  dasbor.</span
+                ><span lang="en"
+                  >Led the move from Spotfire to Tableau for reporting and delivered more than ten
+                  dashboards.</span
+                >
+              </li>
+              <li>
+                <span lang="id"
+                  >Menerapkan praktik pengembangan aman dengan temuan keamanan mendekati nol.</span
+                ><span lang="en">Drove secure development practices, with near-zero security findings.</span>
+              </li>
+              <li>
+                <span lang="id">Membimbing anggota tim dan mendampingi orientasi anggota baru.</span
+                ><span lang="en">Mentored team members and guided newcomers.</span>
+              </li>
+            </ul>
+          </li>
+          <li>
+            <p class="when">
+              <span lang="id">Nov 2018 – Des 2019</span><span lang="en">Nov 2018 – Dec 2019</span>
+            </p>
+            <h3>Application Developer</h3>
+            <p class="where">
+              <span lang="id">Lembaga publik independen yang sama</span
+              ><span lang="en">The same independent public institution</span>
+            </p>
+            <p lang="id">
+              Membangun dasbor seluler untuk eksekutif, aplikasi karyawan, gerbang pembayaran, dan chatbot
+              layanan dengan Kotlin, Flutter, Node.js, dan .NET.
+            </p>
+            <p lang="en">
+              Built a mobile dashboard for executives, an employee app, a payment gateway and a service
+              chatbot with Kotlin, Flutter, Node.js and .NET.
+            </p>
+          </li>
+          <li>
+            <p class="when">2014 – 2018</p>
+            <h3>
+              <span lang="id">Sarjana Elektronika dan Instrumentasi</span
+              ><span lang="en">BSc in Electronics and Instrumentation</span>
+            </h3>
+            <p class="where">
+              <span lang="id">Universitas negeri</span><span lang="en">Public university</span>
+            </p>
+            <p lang="id">Asisten laboratorium, serta salah satu pendiri dan CTO startup Sparink.</p>
+            <p lang="en">Laboratory teaching assistant, and co-founder and CTO of the startup Sparink.</p>
+          </li>
+        </ol>
       </section>
 
-      <section id="kerja">
-        <div class="dialog" lang="id">
-          <h2>Software developer sejak 2018</h2>
+      <section id="proyek">
+        <h2><span lang="id">Proyek pilihan</span><span lang="en">Selected projects</span></h2>
+        <ul>
+          <li data-figure="chat">
+            <p class="when">2021 – 2025</p>
+            <h3><span lang="id">Ekosistem chatbot</span><span lang="en">Chatbot ecosystem</span></h3>
+            <p lang="id">
+              Platform chatbot untuk perusahaan telekomunikasi yang melayani jutaan pengguna lewat web,
+              aplikasi, dan media sosial. Saya ikut memimpin sisi teknis dan mengembangkan layanan mikronya.
+            </p>
+            <p lang="en">
+              A chatbot platform for a telecommunications company, serving millions of users on the web, in
+              apps and on social media. I co-led the engineering and built its microservices.
+            </p>
+            <ul class="points">
+              <li>
+                <span lang="id">Menulis ulang layanan lama dengan Go agar lebih cepat dan mudah dirawat</span
+                ><span lang="en">Rewrote legacy services in Go for speed and easier maintenance</span>
+              </li>
+              <li>
+                <span lang="id">Menjalankan migrasi berskala besar, termasuk platform Meta</span
+                ><span lang="en">Carried out large migrations, including the Meta platform</span>
+              </li>
+            </ul>
+            <ul class="tools">
+              <li>Go</li>
+              <li>Java Spring Boot</li>
+              <li>Kafka</li>
+              <li>Redis</li>
+              <li>MySQL</li>
+              <li>Tableau</li>
+            </ul>
+          </li>
+          <li data-figure="spark">
+            <p class="when">2025</p>
+            <h3><span lang="id">Mesin AI generatif</span><span lang="en">Generative AI engine</span></h3>
+            <p lang="id">
+              Mesin percakapan berbasis model bahasa OpenAI yang terhubung ke sistem perusahaan. Saya memimpin
+              pengembangannya.
+            </p>
+            <p lang="en">
+              A conversation engine built on OpenAI’s language models and connected to enterprise systems. I
+              led its development.
+            </p>
+            <ul class="points">
+              <li>
+                <span lang="id">Alur AI yang dapat dikonfigurasi lewat Jenkins</span
+                ><span lang="en">AI pipelines that can be configured through Jenkins</span>
+              </li>
+              <li>
+                <span lang="id">Prompt dapat diubah saat sistem berjalan, tanpa rilis ulang</span
+                ><span lang="en">Prompts that can change while the system runs, without a new release</span>
+              </li>
+            </ul>
+            <ul class="tools">
+              <li>Go</li>
+              <li>OpenAI</li>
+              <li>Jenkins</li>
+            </ul>
+          </li>
+          <li data-figure="servers">
+            <p class="when">2025</p>
+            <h3>
+              <span lang="id">Modernisasi sistem inti</span><span lang="en">Core system modernisation</span>
+            </h3>
+            <p lang="id">
+              Pemindahan sistem transaksi sebuah perusahaan telekomunikasi besar ke arsitektur yang siap
+              berkembang, dengan gangguan layanan sekecil mungkin.
+            </p>
+            <p lang="en">
+              Moving the transaction systems of a major telecommunications company to an architecture that can
+              grow, with as little disruption as possible.
+            </p>
+            <ul class="tools">
+              <li><span lang="id">Layanan backend</span><span lang="en">Backend services</span></li>
+              <li><span lang="id">Integrasi sistem</span><span lang="en">System integration</span></li>
+            </ul>
+          </li>
+          <li data-figure="webcam">
+            <p class="when"><span lang="id">Terbit 2020</span><span lang="en">Published 2020</span></p>
+            <h3>
+              <span lang="id">Angka acak dari kamera web</span
+              ><span lang="en">Random numbers from a webcam</span>
+            </h3>
+            <p lang="id">
+              Skripsi saya yang terbit di jurnal ilmiah: derau gambar kamera diolah dengan algoritma chaos
+              menjadi angka yang benar-benar acak untuk kriptografi, lalu diuji dengan uji statistik NIST.
+            </p>
+            <p lang="en">
+              My thesis, published in a scientific journal: a chaotic algorithm turns the noise in camera
+              images into truly random numbers for cryptography, verified with the NIST statistical tests.
+            </p>
+            <ul class="tools">
+              <li><span lang="id">Pengolahan citra</span><span lang="en">Image processing</span></li>
+              <li><span lang="id">Kriptografi</span><span lang="en">Cryptography</span></li>
+            </ul>
+          </li>
+          <li data-figure="flame">
+            <p class="when">
+              <span lang="id">Peringkat kedua, 2019</span><span lang="en">Runner-up, 2019</span>
+            </p>
+            <h3>
+              <a href="https://github.com/dar9617/RebootTheEarth-TheFlazzTeam"
+                ><span lang="id">Deteksi kebakaran lahan</span><span lang="en">Land fire detection</span></a
+              >
+            </h3>
+            <p lang="id">
+              Aplikasi Android yang mengenali api, asap, dan lahan kering dari gambar. Dibuat bersama tim The
+              Flazz di hackathon PBB Reboot the Earth, Malaysia.
+            </p>
+            <p lang="en">
+              An Android app that recognises fire, smoke and dry land in images. Built with team The Flazz at
+              the UN hackathon Reboot the Earth in Malaysia.
+            </p>
+            <ul class="tools">
+              <li>Java</li>
+              <li>Python</li>
+              <li>TensorFlow</li>
+            </ul>
+          </li>
+          <li data-figure="phone">
+            <p class="when">2026</p>
+            <h3><a href="https://github.com/dar9617/DAR-OS">DAR OS</a></h3>
+            <p lang="id">
+              Firmware Android 16 yang diringankan untuk Galaxy S8+, dikembangkan dari proyek sumber terbuka
+              UN1CA. Masih dalam pengerjaan.
+            </p>
+            <p lang="en">
+              A lighter Android 16 firmware for the Galaxy S8+, developed from the open source project UN1CA.
+              Work in progress.
+            </p>
+            <ul class="tools">
+              <li>Shell</li>
+              <li>Smali</li>
+              <li>C</li>
+            </ul>
+          </li>
+        </ul>
+        <div data-figure="thermometer">
+          <h3><span lang="id">Proyek lainnya</span><span lang="en">More projects</span></h3>
           <dl>
-            <dt>Konsultan teknologi internasional</dt>
-            <dd>Hampir enam tahun</dd>
-            <dt>Lembaga publik independen</dt>
-            <dd>Sekarang</dd>
+            <div>
+              <dt><a href="http://www.halanesia.com/">Halanesia</a></dt>
+              <dd>
+                <span lang="id">Portal rantai nilai untuk industri halal global, sejak 2021</span
+                ><span lang="en">A value chain portal for the global halal industry, since 2021</span>
+              </dd>
+            </div>
+            <div>
+              <dt><a href="https://youtu.be/F5wxUB5_ix4">TediSmart</a></dt>
+              <dd>
+                <span lang="id">Termometer pintar untuk anak dengan catatan suhu di aplikasi</span
+                ><span lang="en">A smart thermometer for children that logs temperatures in an app</span>
+              </dd>
+            </div>
+            <div>
+              <dt>Tolong.in</dt>
+              <dd>
+                <span lang="id">Tombol darurat yang mengabari keluarga dan teman lewat SMS</span
+                ><span lang="en">A panic button that alerts family and friends by text message</span>
+              </dd>
+            </div>
+            <div>
+              <dt>Zabbix Telegram Bot</dt>
+              <dd>
+                <span lang="id">Bot yang melaporkan gangguan jaringan secara otomatis</span
+                ><span lang="en">A bot that reports network problems automatically</span>
+              </dd>
+            </div>
           </dl>
         </div>
-        <div class="dialog" lang="en">
-          <h2>Software developer since 2018</h2>
-          <dl>
-            <dt>International technology consultancy</dt>
-            <dd>Almost six years</dd>
-            <dt>Independent public institution</dt>
-            <dd>Now</dd>
-          </dl>
-        </div>
       </section>
 
-      <section id="rumah">
-        <div id="play" tabindex="0" role="application" aria-describedby="help"></div>
-        <div class="dialog compact">
-          <div lang="id">
-            <h2><span id="greeting-id">Halo</span>, selamat datang</h2>
-            <p>Kodeku ada di <a href="https://github.com/dar9617">GitHub</a>.</p>
+      <section id="keahlian" data-figure="chip">
+        <h2><span lang="id">Keahlian</span><span lang="en">Skills</span></h2>
+        <dl>
+          <div>
+            <dt>Backend</dt>
+            <dd>Go, Java Spring Boot, Node.js, .NET</dd>
           </div>
-          <div lang="en">
-            <h2><span id="greeting-en">Hello</span>, welcome</h2>
-            <p>My code is on <a href="https://github.com/dar9617">GitHub</a>.</p>
+          <div>
+            <dt><span lang="id">AI dan chatbot</span><span lang="en">AI and chatbots</span></dt>
+            <dd>
+              <span lang="id">OpenAI, AI generatif, Dialogflow, alur percakapan</span
+              ><span lang="en">OpenAI, generative AI, Dialogflow, conversation flows</span>
+            </dd>
           </div>
-          <p id="help" class="help">
-            <span lang="id"
-              >Klik atau ketuk tanah untuk berjalan, geser untuk melihat sekeliling. Tombol WASD juga
-              bisa.</span
-            >
-            <span lang="en">Click or tap the ground to walk, drag to look around. WASD works too.</span>
-          </p>
-        </div>
+          <div>
+            <dt><span lang="id">Data dan integrasi</span><span lang="en">Data and integration</span></dt>
+            <dd>Kafka, Redis, MySQL, SQL Server, Tableau</dd>
+          </div>
+          <div>
+            <dt><span lang="id">Cloud dan rilis</span><span lang="en">Cloud and delivery</span></dt>
+            <dd>Kubernetes, Jenkins, CI/CD</dd>
+          </div>
+          <div>
+            <dt><span lang="id">Web dan seluler</span><span lang="en">Web and mobile</span></dt>
+            <dd>React, Angular, Kotlin, Flutter</dd>
+          </div>
+          <div>
+            <dt><span lang="id">Konsultasi</span><span lang="en">Consulting</span></dt>
+            <dd>
+              <span lang="id">Kajian teknis, studi kelayakan, bimbingan tim</span
+              ><span lang="en">Technical assessments, feasibility studies, mentoring</span>
+            </dd>
+          </div>
+        </dl>
+      </section>
 
-        <div class="bubble" data-place="device" hidden>
-          <p lang="id">Alat ukur ini mengingatkanku pada masa kuliah elektronika.</p>
-          <p lang="en">This instrument takes me back to studying electronics.</p>
-        </div>
-        <div class="bubble" data-place="office" hidden>
-          <p lang="id">Konsultan teknologi internasional. Hampir enam tahun aku di sini.</p>
-          <p lang="en">An international technology consultancy. I spent almost six years here.</p>
-        </div>
-        <div class="bubble" data-place="hall" hidden>
-          <p lang="id">Lembaga publik independen, tempatku bekerja sekarang.</p>
-          <p lang="en">An independent public institution, where I work now.</p>
-        </div>
-        <div class="bubble" data-place="mailbox" hidden>
-          <p lang="id">Mau lihat kodeku? <a href="https://github.com/dar9617">Buka GitHub</a></p>
-          <p lang="en">Want to see my code? <a href="https://github.com/dar9617">Open GitHub</a></p>
-        </div>
-
-        <div class="clock">
-          <output id="clock" for="time"></output>
-          <label for="time"><span lang="id">Putar waktunya</span><span lang="en">Turn the clock</span></label>
-          <button id="now" type="button" hidden>
-            <span lang="id">Ke sekarang</span><span lang="en">Back to now</span>
-          </button>
-          <input id="time" type="range" min="0" max="1439" value="720" />
-        </div>
+      <section id="penghargaan" data-figure="trophy">
+        <h2>
+          <span lang="id">Penghargaan dan sertifikasi</span><span lang="en">Awards and certificates</span>
+        </h2>
+        <ul class="awards">
+          <li>
+            <strong
+              ><span lang="id">Juara 1, Indonesia Legal Hackathon</span
+              ><span lang="en">First place, Indonesia Legal Hackathon</span></strong
+            ><span>2019</span>
+          </li>
+          <li>
+            <strong
+              ><span lang="id">Peringkat kedua, Reboot the Earth Malaysia</span
+              ><span lang="en">Runner-up, Reboot the Earth Malaysia</span></strong
+            ><span>2019</span>
+          </li>
+          <li>
+            <strong
+              ><a href="https://skillsoft.digitalbadges.skillsoft.com/7c9a0820-150a-4d66-a7ba-4262889f9d66"
+                >API Security</a
+              ></strong
+            ><span>Skillsoft, 2021</span>
+          </li>
+          <li>
+            <strong
+              ><a href="https://skillsoft.digitalbadges.skillsoft.com/f1ff1871-5085-4350-b40f-75f81eee840e"
+                >Secure Application Architecture &amp; IAM</a
+              ></strong
+            ><span>Skillsoft, 2021</span>
+          </li>
+          <li>
+            <strong
+              ><span lang="id">Pengembangan perangkat lunak</span
+              ><span lang="en">Software Development</span></strong
+            ><span>BNSP, 2018–2021</span>
+          </li>
+        </ul>
+        <figure>
+          <blockquote lang="en-US">
+            “They approach complex problems with clarity and deliver well-designed, efficient results every
+            time.”
+          </blockquote>
+          <figcaption>
+            <span lang="id">Rekan kerja selama sekitar empat tahun, di LinkedIn</span
+            ><span lang="en">A colleague of about four years, on LinkedIn</span>
+          </figcaption>
+        </figure>
       </section>
     </main>
+    <footer data-figure="letters">
+      <h2><span lang="id">Mari terhubung</span><span lang="en">Let’s connect</span></h2>
+      <p class="actions">
+        <a class="button" href="https://www.linkedin.com/in/dianariefr/"
+          ><span lang="id">Buka LinkedIn</span><span lang="en">Open LinkedIn</span></a
+        ><a href="https://github.com/dar9617"
+          ><span lang="id">Lihat kode di GitHub</span><span lang="en">See code on GitHub</span></a
+        >
+      </p>
+    </footer>
   </body>
 </html>

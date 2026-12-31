@@ -1,155 +1,93 @@
-// Wires the page to the island: language, clock, scroll position and the frame loop.
-import { skyAt, greeting } from './sky.js';
-import { createScreen } from './screen.js';
+// Sets up the page. It is complete without this file; everything here is an extra.
+import { setUpLanguage } from './language.js';
+import { chapterAt } from './page.js';
 
-const byId = (id) => document.getElementById(id);
 const root = document.documentElement;
+const canvas = document.getElementById('scene');
+const chapters = [...document.querySelectorAll('[data-figure]')];
+const links = [...document.querySelectorAll('nav a')];
 const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
-const LAST_CHAPTER = 4;
 
-/* Language */
-
-const LANGUAGE_KEY = 'language';
-
-function savedLanguage() {
-  try {
-    return localStorage.getItem(LANGUAGE_KEY);
-  } catch {
-    return null; // storage can be blocked; the browser's own language is a fine default
-  }
-}
-
-function setLanguage(language) {
-  root.lang = language;
-  try {
-    localStorage.setItem(LANGUAGE_KEY, language);
-  } catch {
-    // Not remembered, still switched.
-  }
-  showTime();
-}
-
-/* Clock: WIB is UTC+7 all year */
-
-const minutesInWib = () => Math.floor(Date.now() / 60_000 + 7 * 60) % 1440;
-let isLive = true;
-let sky;
-
-function showTime() {
-  if (isLive) byId('time').value = minutesInWib();
-  const minutes = Number(byId('time').value);
-  const hour = minutes / 60;
-  const separator = root.lang === 'id' ? '.' : ':';
-  const text = [Math.floor(hour), minutes % 60].map((n) => String(n).padStart(2, '0')).join(separator);
-
-  sky = skyAt(hour);
-  byId('clock').value = `${text} WIB`;
-  byId('time').setAttribute('aria-valuetext', `${text} WIB`);
-  byId('now').hidden = isLive;
-  const { id, en } = greeting(hour);
-  byId('greeting-id').textContent = id;
-  byId('greeting-en').textContent = en;
-}
-
-/* Scroll position: 0 to 4, one step per chapter */
-
-const chapters = [...document.querySelectorAll('section')];
-
-function scrollPosition() {
-  const tops = chapters.map((chapter) => chapter.offsetTop);
-  const index = Math.max(
-    0,
-    tops.findLastIndex((top) => top <= scrollY + 1),
+const readChapter = () =>
+  chapterAt(
+    chapters.map((chapter) => chapter.offsetTop),
+    scrollY,
   );
-  if (index === LAST_CHAPTER) return LAST_CHAPTER;
-  return index + (scrollY - tops[index]) / (tops[index + 1] - tops[index]);
+
+/** Colours the sky for the chapter being read and marks its link. */
+function showChapter() {
+  const chapter = chapters[Math.round(readChapter())];
+  const section = chapter.closest('main > section')?.id;
+  root.dataset.sky = chapter.dataset.figure;
+  for (const link of links) link.ariaCurrent = link.hash === `#${section}` ? 'true' : null;
 }
 
-/* Speech bubble above the walker */
+const ARRIVAL = 2.6; // seconds in which the first figure forms
 
-const bubbles = [...document.querySelectorAll('[data-place]')];
+const fromCentre = ({ clientX, clientY }) => ({
+  x: clientX / innerWidth - 0.5,
+  y: clientY / innerHeight - 0.5,
+});
 
-function showBubble(place, anchor) {
-  for (const bubble of bubbles) bubble.hidden = bubble.dataset.place !== place;
-  const bubble = bubbles.find((candidate) => !candidate.hidden);
-  if (!bubble) return;
-  const margin = bubble.offsetWidth / 2 + 12;
-  bubble.style.left = `${Math.min(innerWidth - margin, Math.max(margin, anchor.x))}px`;
-  bubble.style.top = `${anchor.y}px`;
-}
-
-/* Start */
-
-function bindControls() {
-  byId('language').addEventListener('click', () => setLanguage(root.lang === 'id' ? 'en' : 'id'));
-  byId('time').addEventListener('input', () => {
-    isLive = false;
-    showTime();
-  });
-  byId('now').addEventListener('click', () => {
-    isLive = true;
-    showTime();
-    byId('time').focus();
-  });
-  setInterval(() => isLive && showTime(), 10_000);
-}
-
-/** Labels on the instrument are painted once, so give their font a moment to arrive. */
-function loadLabelFont() {
-  const timeout = new Promise((resolve) => setTimeout(resolve, 1500));
-  return Promise.race([document.fonts.load('900 46px "M PLUS Rounded 1c"'), timeout]).catch(() => {});
-}
-
-async function openIsland() {
-  const screen = createScreen();
-  // Loaded on their own, so the text is readable before the 3D engine arrives.
-  const [{ createStage }, { createControls }] = await Promise.all([
-    import('./stage.js'),
-    import('./controls.js'),
-  ]);
-  await loadLabelFont();
-  const stage = await createStage(byId('stage'), screen.canvas);
-  const controls = createControls(byId('play'), stage.pick);
-  const pointer = { x: 0, y: 0 };
-  const look = { x: 0, y: 0 };
-  let at = scrollPosition();
-  let previous = performance.now();
-
+function trackPointer() {
+  const pointer = { x: 0, y: 0, strength: 0 };
   addEventListener('pointermove', (event) => {
     if (event.pointerType !== 'mouse' || reducedMotion.matches) return;
-    pointer.x = event.clientX / innerWidth - 0.5;
-    pointer.y = event.clientY / innerHeight - 0.5;
+    Object.assign(pointer, fromCentre(event), { strength: 1 });
   });
-  new ResizeObserver(() => stage.resize()).observe(byId('stage'));
-  stage.resize();
+  root.addEventListener('pointerleave', () => (pointer.strength = 0));
+  return pointer;
+}
+
+function trackShock() {
+  const shock = { x: 0, y: 0, seconds: -99 };
+  addEventListener('click', (event) => {
+    if (reducedMotion.matches) return;
+    Object.assign(shock, fromCentre(event), { seconds: performance.now() / 1000 });
+  });
+  return shock;
+}
+
+async function showScene() {
+  // Loaded on its own, so the text is readable before the 3D engine arrives.
+  const { createStage } = await import('./scene/stage.js');
+  const stage = await createStage(
+    canvas,
+    chapters.map((chapter) => chapter.dataset.figure),
+  );
+  const pointer = trackPointer();
+  const shock = trackShock();
+  const shown = { at: readChapter(), pointer: { x: 0, y: 0, strength: 0 } };
+  const start = performance.now();
+  let previous = start;
 
   function frame(now) {
-    const step = Math.min(0.05, (now - previous) / 1000);
-    const follow = reducedMotion.matches ? 1 : 1 - Math.exp(-step * 7);
-    const seconds = reducedMotion.matches ? 0 : now / 1000;
-    const knobs = { frequency: byId('frequency').value / 100, amplitude: byId('amplitude').value / 100 };
-    const goal = scrollPosition();
+    const step = Math.min(0.05, Math.max(0, now - previous) / 1000);
+    const follow = 1 - Math.exp(-step * 6);
+    const isStill = reducedMotion.matches;
     previous = now;
-    at = Math.abs(goal - at) < 0.0005 ? goal : at + (goal - at) * follow;
-    look.x += (pointer.x - look.x) * follow * 0.4;
-    look.y += (pointer.y - look.y) * follow * 0.4;
 
-    controls.update(step);
-    screen.draw({ seconds, locale: root.lang, ...knobs });
-    stage.draw({ at, seconds, look, sky, walker: controls.walker, yaw: controls.yaw, ...knobs });
+    // Without motion the figures change at once instead of being taken apart.
+    if (isStill) shown.at = Math.round(readChapter());
+    else shown.at += (readChapter() - shown.at) * follow;
+    for (const key in pointer) shown.pointer[key] += (pointer[key] - shown.pointer[key]) * follow;
 
-    const { x, y, z } = controls.walker;
-    showBubble(at > 3.95 ? controls.place() : undefined, stage.project({ x, y: y + 1.75, z }));
-    root.classList.add('ready');
+    const length = chapters[Math.floor(shown.at)].offsetHeight / innerHeight;
+    const arrival = isStill ? 1 : 1 - (1 - Math.min(1, Math.max(0, now - start) / 1000 / ARRIVAL)) ** 3;
+    stage.draw({ ...shown, length, arrival, shock, seconds: isStill ? 0 : now / 1000 });
+    root.classList.add('scene-ready');
     requestAnimationFrame(frame);
   }
+
+  new ResizeObserver(stage.resize).observe(canvas);
+  stage.resize();
   requestAnimationFrame(frame);
 }
 
-root.lang = savedLanguage() ?? (/^(id|ms)/.test(navigator.language) ? 'id' : 'en');
-showTime();
-bindControls();
-openIsland().catch((error) => {
-  console.error('The 3D island could not start; showing a picture instead.', error);
-  root.classList.add('still');
+setUpLanguage(document.getElementById('language'));
+addEventListener('scroll', showChapter, { passive: true });
+addEventListener('resize', showChapter);
+showChapter();
+showScene().catch((error) => {
+  console.error('The 3D scene could not start; the picture stays.', error);
 });
